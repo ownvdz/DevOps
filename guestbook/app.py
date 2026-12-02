@@ -12,7 +12,7 @@ app = Flask(__name__)
 # ---------------------------------------------------------------
 # 설정 (환경변수로 주입)
 # ---------------------------------------------------------------
-APP_TITLE = os.environ.get("APP_TITL", "DevOps 방명록 프로젝트")
+APP_TITLE = os.environ.get("APP_TITLE", "DevOps 방명록 프로젝트")
 THEME_COLOR = os.environ.get("THEME_COLOR", "#DC143C")
 PORT = int(os.environ.get("PORT", 5000))
 
@@ -115,7 +115,7 @@ def api_entries():
 
 @app.route("/healthz")
 def healthz():
-    return jsonify({"status": "ok", "hostname": HOSTNAME}), 200
+    return jsonify({"status": "ok", "hostname": HOSTNAME}), 500
 
 
 @app.route("/readyz")
