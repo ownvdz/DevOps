@@ -12,7 +12,7 @@ app = Flask(__name__)
 # ---------------------------------------------------------------
 # 설정 (환경변수로 주입)
 # ---------------------------------------------------------------
-APP_TITLE = os.environ.get("APP_TITLE", "DevOps 방명록 프로젝트")
+APP_TITLE = os.environ.get("APP_TITL", "DevOps 방명록 프로젝트")
 THEME_COLOR = os.environ.get("THEME_COLOR", "#DC143C")
 PORT = int(os.environ.get("PORT", 5000))
 
@@ -87,7 +87,6 @@ def incr_visits() -> int:
 @app.route("/")
 def index():
     visits = incr_visits()
-    print(APP_TITL)
     return render_template(
         "index.html",
         title=APP_TITLE,
